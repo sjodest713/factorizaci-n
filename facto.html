@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factorización Interactiva Reforzada - 5 Ejercicios</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 30px; background-color: #f0f8ff; }
+        h1, h2 { color: #004d99; }
+        .concepto { background-color: #d1ecf1; border: 1px solid #bee5eb; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        
+        /* Estilos para la "Escalera" de Factorización */
+        .factorizacion-box { display: flex; align-items: flex-start; margin-top: 15px; margin-bottom: 10px; font-size: 1.3em; }
+        .columna-numero { padding-right: 15px; text-align: right; min-width: 50px; }
+        .columna-primo { border-left: 2px solid #000; padding-left: 15px; /* COLOR DE TEXTO ELIMINADO AQUÍ */ }
+        .fila { display: flex; margin-bottom: 5px; }
+        input[type="number"] { width: 50px; padding: 5px; margin: 0 5px; text-align: center; border: 1px solid #ccc; border-radius: 3px; }
+
+        /* Estilos del Teclado */
+        .teclado { margin-top: 15px; padding: 10px; border: 1px solid #ccc; background-color: #f9f9f9; border-radius: 5px; display: flex; gap: 5px; flex-wrap: wrap; }
+        .teclado button { background-color: #e0e0e0; color: #333; padding: 8px 15px; border: 1px solid #aaa; border-radius: 4px; cursor: pointer; font-size: 1.1em; flex-grow: 1; min-width: 40px; }
+        .teclado button:hover { background-color: #d0d0d0; }
+        .teclado .btn-limpiar { background-color: #ffcccc; }
+        .teclado .btn-primo { background-color: #c3e6cb; }
+
+        /* Área de Respuesta Final */
+        .respuesta-area { border: 2px solid #007bff; padding: 10px; margin-top: 10px; font-size: 1.2em; min-height: 40px; background-color: white; border-radius: 5px; }
+        
+        /* Estilos de Control */
+        .ejercicio { background-color: #ffffff; border: 2px solid #ff9900; padding: 25px; margin-top: 30px; margin-bottom: 40px; border-radius: 8px; }
+        button.btn-comprobar { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+        button.btn-comprobar:hover { background-color: #0056b3; }
+        .feedback { margin-top: 15px; font-weight: bold; min-height: 20px; }
+        #score { font-size: 1.2em; color: #d9534f; font-weight: bold; margin-top: 10px; }
+        .intentos-restantes { font-size: 0.9em; color: #6c757d; margin-top: 5px; }
+        .solucion-box { border: 1px dashed #28a745; padding: 10px; background-color: #e2f0e9; margin-top: 10px; display: none;}
+    </style>
+</head>
+<body>
+
+    <h1>Factorización en Números Primos 🔢</h1>
+    
+    <div class="concepto">
+        <h3>💡 Instrucciones:</h3>
+        <p>1. Completa la **escalera** (división paso a paso) usando los primos más pequeños primero.</p>
+        <p>2. Usa el **teclado** para escribir la respuesta final (ej: **2 x 3²**).</p>
+        <p>Tienes **dos intentos** por cada ejercicio. ¡Piensa bien antes de comprobar!</p>
+    </div>
+
+    <div id="score">Puntuación: 0 de 5 ejercicios completados.</div>
+
+    <hr/>
+
+    <div id="ejercicios-container">
+        <div class="ejercicio" id="ejercicio1">
+            <h2>Ejercicio 1: Factoriza el número 18</h2>
+            <div class="factorizacion-box">
+                <div class="columna-numero">
+                    <div class="fila">18</div>
+                    <div class="fila"><input type="number" data-ej="1" data-tipo="num" data-paso="a" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="1" data-tipo="num" data-paso="b" size="4"></div>
+                    <div class="fila">1</div>
+                </div>
+                <div class="columna-primo">
+                    <div class="fila"><input type="number" data-ej="1" data-tipo="primo" data-paso="a" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="1" data-tipo="primo" data-paso="b" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="1" data-tipo="primo" data-paso="c" size="4"></div>
+                    <div class="fila"></div>
+                </div>
+            </div>
+            <h3>Respuesta Final (18 =...):</h3>
+            <div class="respuesta-area" id="respuesta-texto-1" onclick="setActiveInput(1)"></div>
+            <div class="teclado">
+                <button class="btn-primo" onclick="insertText(1, '2')">2</button><button class="btn-primo" onclick="insertText(1, '3')">3</button><button class="btn-primo" onclick="insertText(1, '5')">5</button>
+                <button onclick="insertText(1, ' x ')">x</button><button onclick="insertText(1, '²')">²</button>
+                <button class="btn-limpiar" onclick="clearText(1)">Borrar Todo 🗑️</button>
+            </div>
+            <button class="btn-comprobar" onclick="comprobarEjercicio(1)">Comprobar Ejercicio 1</button>
+            <div class="intentos-restantes" id="intentos1">Intentos restantes: 2</div>
+            <div class="feedback" id="feedback1"></div>
+            <div class="solucion-box" id="solucion1"></div>
+            <p style="margin-top: 20px; font-weight: bold;">Si quieres practicar este mismo ejercicio de nuevo, pulsa:</p>
+            <button class="btn-comprobar" style="background-color: #ff9900;" onclick="reiniciarEjercicio(1)">🔄 Reiniciar Ejercicio 1</button>
+        </div>
+        
+        <div class="ejercicio" id="ejercicio2">
+            <h2>Ejercicio 2: Factoriza el número 40</h2>
+            <div class="factorizacion-box">
+                <div class="columna-numero">
+                    <div class="fila">40</div>
+                    <div class="fila"><input type="number" data-ej="2" data-tipo="num" data-paso="a" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="2" data-tipo="num" data-paso="b" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="2" data-tipo="num" data-paso="c" size="4"></div>
+                    <div class="fila">1</div>
+                </div>
+                <div class="columna-primo">
+                    <div class="fila"><input type="number" data-ej="2" data-tipo="primo" data-paso="a" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="2" data-tipo="primo" data-paso="b" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="2" data-tipo="primo" data-paso="c" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="2" data-tipo="primo" data-paso="d" size="4"></div>
+                    <div class="fila"></div>
+                </div>
+            </div>
+            <h3>Respuesta Final (40 =...):</h3>
+            <div class="respuesta-area" id="respuesta-texto-2" onclick="setActiveInput(2)"></div>
+            <div class="teclado">
+                <button class="btn-primo" onclick="insertText(2, '2')">2</button><button class="btn-primo" onclick="insertText(2, '3')">3</button><button class="btn-primo" onclick="insertText(2, '5')">5</button>
+                <button onclick="insertText(2, ' x ')">x</button><button onclick="insertText(2, '²')">²</button><button onclick="insertText(2, '³')">³</button>
+                <button class="btn-limpiar" onclick="clearText(2)">Borrar Todo 🗑️</button>
+            </div>
+            <button class="btn-comprobar" onclick="comprobarEjercicio(2)">Comprobar Ejercicio 2</button>
+            <div class="intentos-restantes" id="intentos2">Intentos restantes: 2</div>
+            <div class="feedback" id="feedback2"></div>
+            <div class="solucion-box" id="solucion2"></div>
+            <p style="margin-top: 20px; font-weight: bold;">Si quieres practicar este mismo ejercicio de nuevo, pulsa:</p>
+            <button class="btn-comprobar" style="background-color: #ff9900;" onclick="reiniciarEjercicio(2)">🔄 Reiniciar Ejercicio 2</button>
+        </div>
+
+        <div class="ejercicio" id="ejercicio3">
+            <h2>Ejercicio 3: Factoriza el número 75</h2>
+            <div class="factorizacion-box">
+                <div class="columna-numero">
+                    <div class="fila">75</div>
+                    <div class="fila"><input type="number" data-ej="3" data-tipo="num" data-paso="a" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="3" data-tipo="num" data-paso="b" size="4"></div>
+                    <div class="fila">1</div>
+                </div>
+                <div class="columna-primo">
+                    <div class="fila"><input type="number" data-ej="3" data-tipo="primo" data-paso="a" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="3" data-tipo="primo" data-paso="b" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="3" data-tipo="primo" data-paso="c" size="4"></div>
+                    <div class="fila"></div>
+                </div>
+            </div>
+            <h3>Respuesta Final (75 =...):</h3>
+            <div class="respuesta-area" id="respuesta-texto-3" onclick="setActiveInput(3)"></div>
+            <div class="teclado">
+                <button class="btn-primo" onclick="insertText(3, '2')">2</button><button class="btn-primo" onclick="insertText(3, '3')">3</button><button class="btn-primo" onclick="insertText(3, '5')">5</button>
+                <button onclick="insertText(3, ' x ')">x</button><button onclick="insertText(3, '²')">²</button>
+                <button class="btn-limpiar" onclick="clearText(3)">Borrar Todo 🗑️</button>
+            </div>
+            <button class="btn-comprobar" onclick="comprobarEjercicio(3)">Comprobar Ejercicio 3</button>
+            <div class="intentos-restantes" id="intentos3">Intentos restantes: 2</div>
+            <div class="feedback" id="feedback3"></div>
+            <div class="solucion-box" id="solucion3"></div>
+            <p style="margin-top: 20px; font-weight: bold;">Si quieres practicar este mismo ejercicio de nuevo, pulsa:</p>
+            <button class="btn-comprobar" style="background-color: #ff9900;" onclick="reiniciarEjercicio(3)">🔄 Reiniciar Ejercicio 3</button>
+        </div>
+
+        <div class="ejercicio" id="ejercicio4">
+            <h2>Ejercicio 4: Factoriza el número 49</h2>
+            <p>¡Cuidado! Este número solo acepta un primo. ¿Cuál es?</p>
+            <div class="factorizacion-box">
+                <div class="columna-numero">
+                    <div class="fila">49</div>
+                    <div class="fila"><input type="number" data-ej="4" data-tipo="num" data-paso="a" size="4"></div>
+                    <div class="fila">1</div>
+                </div>
+                <div class="columna-primo">
+                    <div class="fila"><input type="number" data-ej="4" data-tipo="primo" data-paso="a" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="4" data-tipo="primo" data-paso="b" size="4"></div>
+                    <div class="fila"></div>
+                </div>
+            </div>
+            <h3>Respuesta Final (49 =...):</h3>
+            <div class="respuesta-area" id="respuesta-texto-4" onclick="setActiveInput(4)"></div>
+            <div class="teclado">
+                <button class="btn-primo" onclick="insertText(4, '2')">2</button><button class="btn-primo" onclick="insertText(4, '3')">3</button><button class="btn-primo" onclick="insertText(4, '5')">5</button>
+                <button class="btn-primo" onclick="insertText(4, '7')">7</button> 
+                <button onclick="insertText(4, ' x ')">x</button><button onclick="insertText(4, '²')">²</button>
+                <button class="btn-limpiar" onclick="clearText(4)">Borrar Todo 🗑️</button>
+            </div>
+            <button class="btn-comprobar" onclick="comprobarEjercicio(4)">Comprobar Ejercicio 4</button>
+            <div class="intentos-restantes" id="intentos4">Intentos restantes: 2</div>
+            <div class="feedback" id="feedback4"></div>
+            <div class="solucion-box" id="solucion4"></div>
+            <p style="margin-top: 20px; font-weight: bold;">Si quieres practicar este mismo ejercicio de nuevo, pulsa:</p>
+            <button class="btn-comprobar" style="background-color: #ff9900;" onclick="reiniciarEjercicio(4)">🔄 Reiniciar Ejercicio 4</button>
+        </div>
+
+        <div class="ejercicio" id="ejercicio5">
+            <h2>Ejercicio 5: Factoriza el número 63</h2>
+            <div class="factorizacion-box">
+                <div class="columna-numero">
+                    <div class="fila">63</div>
+                    <div class="fila"><input type="number" data-ej="5" data-tipo="num" data-paso="a" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="5" data-tipo="num" data-paso="b" size="4"></div>
+                    <div class="fila">1</div>
+                </div>
+                <div class="columna-primo">
+                    <div class="fila"><input type="number" data-ej="5" data-tipo="primo" data-paso="a" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="5" data-tipo="primo" data-paso="b" size="4"></div>
+                    <div class="fila"><input type="number" data-ej="5" data-tipo="primo" data-paso="c" size="4"></div>
+                    <div class="fila"></div>
+                </div>
+            </div>
+            <h3>Respuesta Final (63 =...):</h3>
+            <div class="respuesta-area" id="respuesta-texto-5" onclick="setActiveInput(5)"></div>
+            <div class="teclado">
+                <button class="btn-primo" onclick="insertText(5, '2')">2</button><button class="btn-primo" onclick="insertText(5, '3')">3</button><button class="btn-primo" onclick="insertText(5, '5')">5</button>
+                <button class="btn-primo" onclick="insertText(5, '7')">7</button>
+                <button onclick="insertText(5, ' x ')">x</button><button onclick="insertText(5, '²')">²</button>
+                <button class="btn-limpiar" onclick="clearText(5)">Borrar Todo 🗑️</button>
+            </div>
+            <button class="btn-comprobar" onclick="comprobarEjercicio(5)">Comprobar Ejercicio 5</button>
+            <div class="intentos-restantes" id="intentos5">Intentos restantes: 2</div>
+            <div class="feedback" id="feedback5"></div>
+            <div class="solucion-box" id="solucion5"></div>
+            <p style="margin-top: 20px; font-weight: bold;">Si quieres practicar este mismo ejercicio de nuevo, pulsa:</p>
+            <button class="btn-comprobar" style="background-color: #ff9900;" onclick="reiniciarEjercicio(5)">🔄 Reiniciar Ejercicio 5</button>
+        </div>
+    </div>
+
+
+    <script>
+        // Objeto de respuestas correctas para los 5 ejercicios
+        const respuestas_ejercicios = {
+            1: { // 18 = 2 x 3²
+                escalera: { num_a: 9, num_b: 3, primo_a: 2, primo_b: 3, primo_c: 3 },
+                final: "2 x 3²",
+                maxIntentos: 2, intentosRestantes: 2
+            },
+            2: { // 40 = 2³ x 5
+                escalera: { num_a: 20, num_b: 10, num_c: 5, primo_a: 2, primo_b: 2, primo_c: 2, primo_d: 5 },
+                final: "2³ x 5",
+                maxIntentos: 2, intentosRestantes: 2
+            },
+            3: { // 75 = 3 x 5²
+                escalera: { num_a: 25, num_b: 5, primo_a: 3, primo_b: 5, primo_c: 5 },
+                final: "3 x 5²",
+                maxIntentos: 2, intentosRestantes: 2
+            },
+            4: { // 49 = 7²
+                escalera: { num_a: 7, primo_a: 7, primo_b: 7 },
+                final: "7²",
+                maxIntentos: 2, intentosRestantes: 2
+            },
+            5: { // 63 = 3² x 7
+                escalera: { num_a: 21, num_b: 7, primo_a: 3, primo_b: 3, primo_c: 7 },
+                final: "3² x 7",
+                maxIntentos: 2, intentosRestantes: 2
+            }
+        };
+
+        let score = 0;
+        const totalEjercicios = 5;
+        let activeEjercicioId = 1; 
+
+        function setActiveInput(ejercicioId) {
+            activeEjercicioId = ejercicioId;
+            document.querySelectorAll('.respuesta-area').forEach(area => {
+                area.style.backgroundColor = 'white';
+            });
+            document.getElementById('respuesta-texto-' + ejercicioId).style.backgroundColor = '#e6f7ff';
+        }
+
+        function insertText(ejercicioId, text) {
+            const ejercicioDiv = document.getElementById('ejercicio' + ejercicioId);
+            // No permitir escribir si el ejercicio está completado y los intentos se agotaron
+            if (ejercicioDiv.classList.contains('resuelto') && respuestas_ejercicios[ejercicioId].intentosRestantes === 0) return; 
+            
+            const area = document.getElementById('respuesta-texto-' + ejercicioId);
+            area.innerHTML += text;
+        }
+
+        function clearText(ejercicioId) {
+            const ejercicioDiv = document.getElementById('ejercicio' + ejercicioId);
+            if (ejercicioDiv.classList.contains('resuelto') && respuestas_ejercicios[ejercicioId].intentosRestantes === 0) return;
+            
+            const area = document.getElementById('respuesta-texto-' + ejercicioId);
+            area.innerHTML = '';
+        }
+        
+        /**
+         * Muestra la solución completa (escalera y respuesta final) en el cuadro verde.
+         */
+        function mostrarSolucion(ejercicioId, data) {
+            const solucionBox = document.getElementById('solucion' + ejercicioId);
+            solucionBox.style.display = 'block';
+            
+            let numLines = [];
+            let primoLines = [];
+            
+            // Obtener el número inicial del HTML
+            const numeroInicialElement = document.getElementById('ejercicio' + ejercicioId).querySelector('.columna-numero .fila');
+            const numeroInicial = numeroInicialElement ? parseInt(numeroInicialElement.innerHTML) : null;
+            
+            if (numeroInicial !== null) {
+                numLines.push(`<div class='fila'>${numeroInicial}</div>`);
+            }
+
+            // Reconstruir la escalera para mostrar la solución
+            const keys = Object.keys(data.escalera);
+            let numIndex = 0;
+            let primoIndex = 0;
+
+            // Recorre los resultados de la escalera y los empareja
+            while(numIndex < keys.length || primoIndex < keys.length) {
+                const numKey = keys.find(k => k.startsWith('num') && k.endsWith(String.fromCharCode('a'.charCodeAt(0) + numIndex)));
+                const primoKey = keys.find(k => k.startsWith('primo') && k.endsWith(String.fromCharCode('a'.charCodeAt(0) + primoIndex)));
+                
+                if (numKey) {
+                    numLines.push(`<div class='fila'>${data.escalera[numKey]}</div>`);
+                    numIndex++;
+                }
+                if (primoKey) {
+                    // Usamos el color verde para la solución mostrada
+                    primoLines.push(`<div class='fila' style="color: #28a745; font-weight: bold;">${data.escalera[primoKey]}</div>`);
+                    primoIndex++;
+                }
+            }
+            numLines.push(`<div class='fila'>1</div>`); // Añade el 1 final
+
+            solucionBox.innerHTML = `
+                <p>¡No te preocupes! Así se hacía:</p>
+                <div class="factorizacion-box">
+                    <div class="columna-numero">${numLines.join('')}</div>
+                    <div class="columna-primo">${primoLines.join('')}</div>
+                </div>
+                <p>Respuesta final: **${data.final}**</p>
+            `;
+        }
+
+        /**
+         * Comprueba la solución del ejercicio y gestiona los intentos.
+         */
+        function comprobarEjercicio(ejercicioId) {
+            const data = respuestas_ejercicios[ejercicioId];
+            const respuestas_escalera = data.escalera;
+            const respuesta_final_correcta = data.final;
+            
+            const ejercicioDiv = document.getElementById('ejercicio' + ejercicioId);
+            if (ejercicioDiv.classList.contains('resuelto') && data.intentosRestantes === 0) return; 
+
+            let correcto_escalera = true;
+            let correcto_final = false;
+
+            const feedbackElement = document.getElementById('feedback' + ejercicioId);
+            const inputs = ejercicioDiv.querySelectorAll(`[data-ej="${ejercicioId}"]`);
+            const respuestaArea = document.getElementById('respuesta-texto-' + ejercicioId);
+
+            // 1. Comprobar la escalera (Pasos de división)
+            inputs.forEach(input => {
+                input.style.backgroundColor = '#ffffff'; 
+                const key = `${input.dataset.tipo}_${input.dataset.paso}`;
+                
+                if (respuestas_escalera.hasOwnProperty(key)) { 
+                    if (parseInt(input.value) !== respuestas_escalera[key]) {
+                        correcto_escalera = false;
+                        input.style.backgroundColor = '#ffdddd'; // Rojo
+                    } else if (input.value !== '') {
+                        input.style.backgroundColor = '#ddffdd'; // Verde claro para acierto
+                    }
+                }
+            });
+
+            // 2. Comprobar la respuesta final (con el teclado)
+            if (respuestaArea.innerHTML.trim() === respuesta_final_correcta) {
+                correcto_final = true;
+                respuestaArea.style.border = '2px solid green';
+            } else {
+                respuestaArea.style.border = '2px solid red';
+            }
+
+            // 3. Dar feedback y gestionar intentos
+            if (correcto_escalera && correcto_final) {
+                feedbackElement.innerHTML = '¡🥳 **Felicidades, todo es correcto!** ¡Sigue con el siguiente!';
+                feedbackElement.style.color = 'green';
+                ejercicioDiv.classList.add('resuelto'); // Marcar como resuelto
+
+                // Actualizar puntuación solo la primera vez que se acierta
+                if (!ejercicioDiv.classList.contains('puntuado')) {
+                    score++;
+                    ejercicioDiv.classList.add('puntuado');
+                }
+                document.getElementById('score').innerHTML = `Puntuación: ${score} de ${totalEjercicios} ejercicios completados.`;
+                document.getElementById('intentos' + ejercicioId).innerHTML = "¡Resuelto!";
+
+            } else {
+                data.intentosRestantes--;
+                document.getElementById('intentos' + ejercicioId).innerHTML = `Intentos restantes: ${data.intentosRestantes}`;
+
+                if (data.intentosRestantes === 0) {
+                    feedbackElement.innerHTML = '❌ **Dos intentos agotados.** Debes practicar más este ejercicio. Mira la solución y pulsa **Reiniciar** si quieres hacerlo de nuevo.';
+                    feedbackElement.style.color = 'red';
+                    mostrarSolucion(ejercicioId, data);
+                    // Bloquear los campos
+                    inputs.forEach(input => input.disabled = true);
+                    respuestaArea.onclick = null; 
+                } else {
+                    feedbackElement.innerHTML = '¡Vuelve a intentarlo! ⚠️ Revisa las casillas rojas en la escalera y la notación de la respuesta final (ej: el exponente).';
+                    feedbackElement.style.color = 'red';
+                }
+            }
+        }
+
+        /**
+         * Función para reiniciar un ejercicio.
+         */
+        function reiniciarEjercicio(ejercicioId) {
+            const data = respuestas_ejercicios[ejercicioId];
+            const ejercicioDiv = document.getElementById('ejercicio' + ejercicioId);
+            
+            // 1. Resetear los datos del ejercicio
+            data.intentosRestantes = data.maxIntentos; 
+
+            // 2. Limpiar todos los inputs y habilitarlos
+            const inputs = ejercicioDiv.querySelectorAll(`[data-ej="${ejercicioId}"]`);
+            inputs.forEach(input => {
+                input.value = ''; 
+                input.style.backgroundColor = '#ffffff';
+                input.disabled = false; // Habilitar inputs
+            });
+
+            // 3. Limpiar la respuesta final y habilitarla
+            const respuestaArea = document.getElementById('respuesta-texto-' + ejercicioId);
+            respuestaArea.innerHTML = '';
+            respuestaArea.style.border = '2px solid #007bff'; 
+            respuestaArea.onclick = () => setActiveInput(ejercicioId);
+
+            // 4. Limpiar mensajes y ocultar solución
+            document.getElementById('feedback' + ejercicioId).innerHTML = '';
+            document.getElementById('solucion' + ejercicioId).style.display = 'none';
+            document.getElementById('intentos' + ejercicioId).innerHTML = `Intentos restantes: ${data.maxIntentos}`;
+            
+            // 5. Quitar la clase 'resuelto' (permite volver a comprobar)
+            ejercicioDiv.classList.remove('resuelto'); 
+            
+            alert(`El Ejercicio ${ejercicioId} ha sido reiniciado. ¡Tienes ${data.maxIntentos} intentos!`);
+            setActiveInput(ejercicioId); 
+        }
+
+        // Inicializar el foco en el primer ejercicio al cargar la página
+        window.onload = () => setActiveInput(1);
+    </script>
+</body>
+</html>
